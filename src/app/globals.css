@@ -36,3 +36,23 @@ body {
     @apply rounded-lg border border-line bg-panel;
   }
 }
+
+/* GitHub-rendered markdown (bodyHTML) */
+.markdown { @apply text-sm leading-6 break-words; }
+.markdown > * + * { @apply mt-3; }
+.markdown h1 { @apply text-xl font-semibold; }
+.markdown h2 { @apply text-lg font-semibold; }
+.markdown h3 { @apply text-base font-semibold; }
+.markdown a { @apply text-accent hover:underline; }
+.markdown ul { @apply list-disc pl-6; }
+.markdown ol { @apply list-decimal pl-6; }
+.markdown li + li { @apply mt-1; }
+.markdown code { @apply rounded bg-raised px-1 py-0.5 font-mono text-[12.5px]; }
+.markdown pre { @apply overflow-x-auto rounded-md bg-bg p-3; }
+.markdown pre code { @apply bg-transparent p-0; }
+.markdown blockquote { @apply border-l-2 border-line pl-3 text-muted; }
+.markdown img { @apply max-w-full rounded; }
+.markdown table { @apply border-collapse; }
+.markdown th, .markdown td { @apply border border-line px-2 py-1; }
+.markdown input[type="checkbox"] { @apply mr-1.5 align-middle; }
+.markdown .task-list-item { @apply list-none -ml-5; }

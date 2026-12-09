@@ -7,7 +7,7 @@ modern code review tools. Built with Next.js, TypeScript and Tailwind.
 
 - [x] Step 1: GitHub sign-in and a repo picker
 - [x] Step 2: PR inbox grouped into Needs your review, Approved, Waiting on others, Drafts, Merged
-- [ ] Step 3: PR detail view with a read-only diff
+- [x] Step 3: PR detail view with a read-only diff
 - [ ] Step 4: Polish, caching and keyboard shortcuts
 
 ## Setup (one time)
@@ -66,6 +66,11 @@ src/app/api/auth/*               OAuth login, callback, logout
 src/app/settings/repos/          Repo picker
 src/app/inbox/                   Grouped PR inbox
 src/lib/inbox.ts                 GraphQL search queries and grouping
+src/app/pr/[owner]/[repo]/[number]/  PR detail: overview, checks, reviewers, timeline, diff
+src/components/DiffFile.tsx      Unified and split diff rendering
+src/lib/pr.ts                    PR detail and files queries
+src/lib/diff.ts                  Patch parsing
+src/lib/highlight.ts             Syntax highlighting (Shiki)
 src/lib/session.ts               Encrypted cookie session
 src/lib/github.ts                GitHub API helpers
 src/lib/tracked-repos.ts         Local JSON storage for tracked repos

@@ -11,10 +11,8 @@ import { RefreshButton } from "./RefreshButton";
 function PRRow({ pr, now }: { pr: InboxPR; now: number }) {
   return (
     <li>
-      <a
-        href={pr.url}
-        target="_blank"
-        rel="noreferrer"
+      <Link
+        href={`/pr/${pr.repo}/${pr.number}`}
         className="group grid grid-cols-[auto_1fr_auto] items-center gap-3 px-4 py-2.5 hover:bg-raised"
       >
         {pr.author ? (
@@ -49,7 +47,7 @@ function PRRow({ pr, now }: { pr: InboxPR; now: number }) {
             {timeAgo(pr.mergedAt ?? pr.updatedAt, now)}
           </span>
         </div>
-      </a>
+      </Link>
     </li>
   );
 }
