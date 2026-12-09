@@ -26,8 +26,8 @@ You need Node.js 20 or newer (`node -v`). On a Mac, `brew install node` works.
 ### 2. Configure the app
 
 ```bash
-git clone https://github.com/<you>/pr-inbox.git
-cd pr-inbox
+git clone https://github.com/apvarghese19/graphite-clone.git
+cd graphite-clone
 npm install
 cp .env.local.example .env.local
 ```
