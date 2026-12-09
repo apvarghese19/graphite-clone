@@ -1,26 +1,38 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* Dark, dense palette in the spirit of modern code review tools. */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-bg: #0d0f12;
+  --color-panel: #14171c;
+  --color-raised: #1b1f26;
+  --color-line: #262b33;
+  --color-fg: #e6e8eb;
+  --color-muted: #8b929c;
+  --color-accent: #7c6cf2;
+  --color-accent-hover: #8f81f5;
+  --color-success: #3fb950;
+  --color-warn: #d29922;
+  --color-danger: #f85149;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+body {
+  background: var(--color-bg);
+  color: var(--color-fg);
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-md bg-accent px-3 py-1.5 text-sm font-medium text-white transition-colors hover:bg-accent-hover disabled:opacity-50;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 rounded-md border border-line bg-raised px-3 py-1.5 text-sm text-fg transition-colors hover:border-muted disabled:opacity-50;
+  }
+  .nav-link {
+    @apply text-sm text-muted transition-colors hover:text-fg;
+  }
+  .card {
+    @apply rounded-lg border border-line bg-panel;
+  }
 }
